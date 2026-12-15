@@ -1,0 +1,40 @@
+# Automatic Water Level Monitoring System 💧
+
+## 📌 Project Description
+The Automatic Water Level Monitoring System is an Arduino-based embedded systems project designed to monitor water levels in a tank.
+
+It identifies four conditions: Empty, Low, Medium, and High. LEDs indicate the water level, and a buzzer alerts the user when the tank reaches its maximum level.
+
+## 🛠️ Components Used
+- Arduino UNO R3
+- Potentiometers (3)
+- LEDs (Green, Yellow, Red)
+- 220Ω Resistors
+- Piezo Buzzer
+- Breadboard
+- Jumper Wires
+
+## ⚙️ Working Principle
+Three potentiometers simulate water-level sensors. Arduino reads their analog values and determines the water level.
+
+- Green LED – Low Level
+- Yellow LED – Medium Level
+- Red LED – High Level
+- Buzzer – High-Level Alert
+
+## 💻 Software Used
+- Tinkercad Circuits
+- Arduino IDE (Arduino C/C++)
+
+## 🎯 Learning Outcomes
+- Arduino programming
+- Analog and digital interfacing
+- Sensor simulation
+- Embedded C programming
+- Real-time monitoring concepts
+
+## 🚀 Simulation
+The project is designed and simulated using Tinkercad Circuits.
+
+## 👩‍💻 Project Type
+Mini Project – Embedded Systems

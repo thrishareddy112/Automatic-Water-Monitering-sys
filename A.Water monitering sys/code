@@ -1,0 +1,64 @@
+int lowSensor = A0;
+int mediumSensor = A1;
+int highSensor = A2;
+
+int greenLED = 2;
+int yellowLED = 3;
+int redLED = 4;
+
+int buzzer = 8;
+
+int lowValue, mediumValue, highValue;
+
+void setup()
+{
+  pinMode(greenLED, OUTPUT);
+  pinMode(yellowLED, OUTPUT);
+  pinMode(redLED, OUTPUT);
+
+  pinMode(buzzer, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  lowValue = analogRead(lowSensor);
+  mediumValue = analogRead(mediumSensor);
+  highValue = analogRead(highSensor);
+
+  // Turn OFF all outputs initially
+  digitalWrite(greenLED, LOW);
+  digitalWrite(yellowLED, LOW);
+  digitalWrite(redLED, LOW);
+  noTone(buzzer);
+
+  if (highValue > 700)
+  {
+    digitalWrite(redLED, HIGH);
+    tone(buzzer, 1000);
+
+    Serial.println("WATER LEVEL: HIGH");
+  }
+
+  else if (mediumValue > 700)
+  {
+    digitalWrite(yellowLED, HIGH);
+
+    Serial.println("WATER LEVEL: MEDIUM");
+  }
+
+  else if (lowValue > 700)
+  {
+    digitalWrite(greenLED, HIGH);
+
+    Serial.println("WATER LEVEL: LOW");
+  }
+
+  else
+  {
+    Serial.println("WATER LEVEL: EMPTY");
+  }
+
+  delay(500);
+}
